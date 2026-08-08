@@ -44,7 +44,7 @@ See [docs/connect.md](docs/connect.md) for per-client setup.
 
 - The LLM acts **as the user who issued the token** — it can only see and edit the projects you can access on the web.
 - Tokens start with `bwic_pat_` and **expire 90 days** after issuance; up to 10 per user. **Revoke** immediately from the account screen if a token may be leaked.
-- Structural rules (milestones have zero duration, dependency cycles are blocked) are enforced server-side — invalid edits are rejected with an error code and the LLM self-corrects. Softer quality rules like the 100% Rule are surfaced by `get_schedule_health` so the LLM can review and fix them.
+- Durations are entered on leaves only — parent durations are rolled up automatically (`rollup_duration_days` in `get_wbs_tree`). Structural rules (milestones have zero duration, dependency cycles are blocked) are enforced server-side — invalid edits are rejected with an error code and the LLM self-corrects. Softer quality rules like the 100% Rule are surfaced by `get_schedule_health` so the LLM can review and fix them.
 
 ## 💬 Feedback
 
