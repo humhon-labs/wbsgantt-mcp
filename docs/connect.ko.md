@@ -97,7 +97,13 @@ cp ~/Library/Application\ Support/Claude/claude_desktop_config.json \
    ~/Library/Application\ Support/Claude/claude_desktop_config.json.bak
 ```
 
-파일은 코드 편집기로 여는 것이 안전합니다. 텍스트 편집기(TextEdit)는 따옴표를 `“ ”`로 자동으로 바꿔 JSON을 깨뜨릴 수 있습니다. Claude 데스크톱 앱의 **설정 → 개발자 → 설정 편집**(Settings → Developer → Edit Config)으로도 열 수 있지만, 앱 버전에 따라 메뉴 위치가 다를 수 있습니다.
+최신 데스크톱 앱에는 이 파일을 여는 메뉴가 없으니 직접 엽니다. VS Code가 있다면 터미널에서 이렇게 엽니다.
+
+```bash
+code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+```
+
+파일은 코드 편집기로 여는 것이 안전합니다. 텍스트 편집기(TextEdit)는 따옴표를 `“ ”`로 자동으로 바꿔 JSON을 깨뜨릴 수 있습니다.
 
 **3) `mcpServers`에 wbsgantt 추가**
 
@@ -138,7 +144,9 @@ cp ~/Library/Application\ Support/Claude/claude_desktop_config.json \
 
 **5) 확인**
 
-새 채팅의 입력창 왼쪽 아래 **+** → **Connectors**에 wbsgantt가 보이면 연결된 것입니다.
+데스크톱 앱의 **설정 → 플러그인**에서 `wbsgantt`를 검색합니다. **활성** 목록에 "로컬 개발 · 로컬 MCP 서버"로 보이면 앱이 설정을 읽은 것입니다.
+
+이 목록에 보인다고 토큰 인증까지 끝난 것은 아닙니다. 새 채팅에서 [연결 확인](#연결-확인) 질문을 해서 프로젝트 목록이 나오는지 봅니다. 오류가 나면 `~/Library/Logs/Claude/mcp-server-wbsgantt.log`를 확인합니다.
 
 > 설정 파일에는 토큰이 평문으로 저장됩니다. 이 파일을 공유하거나 클라우드 백업 폴더에 올릴 때 조심하세요.
 

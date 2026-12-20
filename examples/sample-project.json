@@ -5,7 +5,8 @@
     "code": "DEMO-WEB",
     "name": "웹사이트 오픈 프로젝트",
     "source_locale": "ko",
-    "currency": "KRW"
+    "currency": "KRW",
+    "start_date": "2027-01-04"
   },
   "root": {
     "name": "웹사이트 오픈 프로젝트",

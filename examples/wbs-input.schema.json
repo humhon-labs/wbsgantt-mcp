@@ -37,6 +37,11 @@
           "maxLength": 3,
           "default": "KRW",
           "description": "ISO 4217 3-letter code."
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Project start date (YYYY-MM-DD), the base date for Gantt/CPM scheduling. Strongly recommended: without it, start/finish dates are not computed and the result includes a warning. Set this instead of start_planned on individual nodes."
         }
       }
     },

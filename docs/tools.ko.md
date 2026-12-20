@@ -10,7 +10,8 @@ LLM은 연결 시 서버에서 이 도구 목록과 각 도구의 설명·입력
 
 | 도구 | 설명 | 주요 파라미터 |
 |---|---|---|
-| `list_projects` | 내가 접근 가능한 프로젝트 목록 | — |
+| `ping` | 연결 확인용. `pong`을 돌려줍니다 | — |
+| `list_projects` | 내가 멤버인 프로젝트 목록(최근 생성순). 프로젝트마다 id·코드·이름·상태·역할(owner/pm/member/viewer)을 돌려줍니다. viewer 역할 프로젝트는 읽기만 됩니다 | — |
 | `get_wbs_tree` | 프로젝트 WBS 트리 전체 (노드별 id·code·이름·타입·일정·진척·etag). 부모 기간은 파생 필드 `rollup_duration_days`(근무일, leaf 는 null) 참조 — `duration_days` 는 leaf 입력값이라 부모에서는 0 | `project_id`, `max_depth`(선택) |
 | `list_wbs_dependencies` | 프로젝트의 모든 전제작업(종속성) 목록 | `project_id` |
 | `get_wbs_dictionary` | 노드의 작업 정의서(없으면 빈 정의서 반환) | `node_id` |
@@ -40,11 +41,23 @@ LLM은 연결 시 서버에서 이 도구 목록과 각 도구의 설명·입력
 | 조상↔자손 간 종속성 금지 | `DEPENDENCY_ANCESTOR_DESCENDANT` |
 | 자기 자신 종속성 금지 | `DEPENDENCY_SELF_LOOP` |
 | 동일 종속성 중복 금지 | `DEPENDENCY_DUPLICATE` |
+| 노드를 자기 자신이나 자손 아래로 이동 금지 | `WBS_CYCLE_DETECTED` |
 | 루트 노드 삭제 금지 | `WBS_ROOT_NOT_DELETABLE` |
 | 비멤버 프로젝트 접근 금지 | `PROJECT_FORBIDDEN` |
 | 토큰 권한 부족(쓰기 도구에 read 토큰) | `PAT_SCOPE_INSUFFICIENT` |
 
 > 전제작업을 만들거나 지우면 일정(CPM 임계 경로)이 서버에서 자동으로 재계산됩니다(수 초 내 반영).
+
+## 도구로 할 수 없는 일
+
+도구는 WBS 노드, 종속성, 작업 정의서만 다룹니다. 아래처럼 프로젝트 자체의 설정은 wbsgantt 화면에서 직접 바꿔야 합니다.
+
+- 프로젝트 시작일 변경
+- 프로젝트 이름 변경
+- 프로젝트 보관·삭제
+- 공휴일 달력 설정
+
+새 프로젝트의 시작일은 `import_wbs_project`로 만들 때 `meta.start_date`에 넣을 수 있습니다.
 
 ## ETag(선택적 충돌 방지)
 
