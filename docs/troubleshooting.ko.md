@@ -6,8 +6,42 @@
 
 1. **주소 끝의 `/`** — `https://api.wbsgantt.com/mcp/` 처럼 끝에 슬래시가 있어야 합니다.
 2. **토큰 복사** — `bwic_pat_` 로 시작하는 전체 문자열을 그대로 붙여넣었는지 확인.
-3. **헤더 형식** — `Authorization: Bearer <토큰>` (Bearer 뒤 공백 1칸).
+3. **헤더 형식** — `Authorization: Bearer <토큰>` (Bearer 뒤 공백 1칸). Claude 앱의 사용자 지정 커넥터(방법 A)에서는 키 입력란에 토큰만 넣습니다. `Bearer `까지 넣으면 두 번 붙어 실패합니다.
 4. **만료·폐기** — 토큰은 발급 90일 후 만료됩니다. 계정 설정 → API 토큰에서 상태를 확인하고, 만료·폐기됐으면 새로 발급해 다시 등록하세요. (오류 코드: `PAT_EXPIRED` / `PAT_INVALID`)
+
+## Claude 앱에서 연결이 안 돼요
+
+[연결 방법](connect.ko.md#claude-앱-웹데스크톱모바일)의 방법 A·B별로 자주 나오는 증상입니다.
+
+**방법 A: 사용자 지정 커넥터**
+
+| 증상 | 원인과 조치 |
+|---|---|
+| **+ Add** 또는 **Add custom connector**가 안 보여요 | Team·Enterprise 요금제에서는 Owner만 추가할 수 있습니다. 조직 커넥터에 개인 토큰을 넣으면 모든 멤버가 그 토큰으로 접근하게 되니, [방법 B](connect.ko.md#방법-b-데스크톱-설정-파일-macos)나 Claude Code를 쓰세요. |
+| 커넥터를 더 추가할 수 없어요 | Free 요금제는 사용자 지정 커넥터를 하나만 추가할 수 있습니다. |
+| 추가했는데 채팅에서 도구를 안 써요 | 입력창 **+** → **Connectors**에서 wbsgantt 스위치가 꺼져 있는지 확인하세요. |
+| 추가할 때 401이 나요 | **Send as**가 **Authorization: Bearer**인지, 키 입력란에 `Bearer ` 없이 토큰만 넣었는지 확인하세요. |
+
+**방법 B: 데스크톱 설정 파일 (macOS)**
+
+| 증상 | 원인과 조치 |
+|---|---|
+| **+** → **Connectors**에 wbsgantt가 없어요 | JSON 문법 오류이거나 `npx` 경로가 틀렸습니다. 앱을 **Cmd+Q**로 완전히 종료하고 다시 열었는지도 확인하세요. |
+| 로그에 `spawn npx ENOENT` | `command`에 `npx`의 전체 경로(`which npx` 결과)를 넣지 않았습니다. |
+| 로그에 `node: No such file or directory` | `env.PATH`에 `node`가 있는 폴더가 빠졌습니다. `npx`가 있는 폴더를 넣으세요. |
+| 브라우저 로그인 창이 떠요 | `args`에 `--no-oauth`가 빠졌고 토큰이 거부된 상태입니다. `--no-oauth`를 넣고 토큰을 확인하세요. |
+| 401 오류 | `Authorization:${WBS_AUTH}`의 콜론 앞뒤에 공백이 있거나, `env.WBS_AUTH` 값이 `Bearer bwic_pat_...` 형식이 아닙니다. |
+
+방법 B의 로그는 아래 파일에 남습니다. `mcp.log`에는 연결 기록이, `mcp-server-wbsgantt.log`에는 wbsgantt 서버 오류가 있습니다.
+
+```
+~/Library/Logs/Claude/mcp.log
+~/Library/Logs/Claude/mcp-server-wbsgantt.log
+```
+
+## 요청이 너무 많다는 오류(429)가 나요
+
+짧은 시간에 요청이 몰려 제한에 걸렸습니다. 잠시 뒤 다시 시도하세요.
 
 ## 새로 추가된 도구가 안 보여요
 
