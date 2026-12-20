@@ -30,7 +30,7 @@ After connecting, just ask in natural language — the LLM picks the right tool.
 - "Show the dependencies in project ○○"
 - "Remove the 'Design → Development' dependency"
 
-## Work dictionary
+## WBS dictionary
 
 - "Fill in the definition, deliverables, and acceptance criteria for 'Requirements definition'"
 - "Add 'wireframe' and 'mockup' as deliverables to this dictionary"

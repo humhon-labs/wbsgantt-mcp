@@ -6,29 +6,31 @@ On connect, the LLM automatically receives this tool list along with each tool's
 
 > ⚠️ This table is maintained by hand. The tool descriptions the client receives are the source of truth for exact behavior and fields.
 
+**Tool** is the name the LLM calls. **Display name (title)** is the name a client uses when it shows the tool to people. Whether and where it appears depends on the client.
+
 ## Read (`read`)
 
-| Tool | Description | Key parameters |
-|---|---|---|
-| `ping` | Connection check. Returns `pong` | — |
-| `list_projects` | Projects you are a member of, newest first. Each entry has id, code, name, status, and your role (owner/pm/member/viewer). Projects where you are a viewer are read-only | — |
-| `get_wbs_tree` | Full WBS tree (per node: id, code, name, type, schedule, progress, etag). Parent duration comes from the derived `rollup_duration_days` (working days, `null` on leaves) — `duration_days` is a leaf input and stays 0 on parents | `project_id`, `max_depth` (optional) |
-| `list_wbs_dependencies` | All predecessors (dependencies) in a project | `project_id` |
-| `get_wbs_dictionary` | A node's work dictionary (returns an empty one if none) | `node_id` |
-| `get_schedule_health` | Schedule quality scorecard (DCMA-lite: FS ratio, lags, leads, fixed-date leaves, unlinked leaves) + rule violations (100% Rule, missing dictionary) + advisories | `project_id` |
+| Tool | Display name (title) | Description | Key parameters |
+|---|---|---|---|
+| `ping` | Check Connection | Connection check. Returns `pong` | — |
+| `list_projects` | List Projects | Projects you are a member of, newest first. Each entry has id, code, name, status, and your role (owner/pm/member/viewer). Projects where you are a viewer are read-only | — |
+| `get_wbs_tree` | Get WBS Tree | Full WBS tree (per node: id, code, name, type, schedule, progress, etag). Parent duration comes from the derived `rollup_duration_days` (working days, `null` on leaves) — `duration_days` is a leaf input and stays 0 on parents | `project_id`, `max_depth` (optional) |
+| `list_wbs_dependencies` | List Dependencies | All predecessors (dependencies) in a project | `project_id` |
+| `get_wbs_dictionary` | Get WBS Dictionary | A node's WBS dictionary (returns an empty one if none) | `node_id` |
+| `get_schedule_health` | Check Schedule Health | Schedule quality scorecard (DCMA-lite: FS ratio, lags, leads, fixed-date leaves, unlinked leaves) + rule violations (100% Rule, missing dictionary) + advisories | `project_id` |
 
 ## Write (`write`)
 
-| Tool | Description | Key parameters |
-|---|---|---|
-| `import_wbs_project` | Create a new project + WBS from one document | `document` (→ [input spec](../examples/wbs-input.schema.json)) |
-| `create_wbs_node` | Create one child node under an existing node | `parent_id`, `name`, `is_milestone`, `duration_days` (leaf-only — never set it on nodes that will have children) |
-| `update_wbs_node` | Field-level node update | `node_id`<br>`fields` (name, weight, progress, is_milestone, duration_days — leaf-only, start_planned, schedule_mode)<br>`expected_etag` (optional) |
-| `move_wbs_node` | Move a node (with its subtree) to another parent/position | `node_id`, `new_parent_id`<br>`before_id`/`after_id` (optional)<br>`expected_etag` (optional) |
-| `delete_wbs_node` | Delete a node + its subtree (soft delete) | `node_id`, `expected_etag` (optional) |
-| `add_wbs_dependency` | Create a predecessor link between two nodes | `predecessor_id`, `successor_id`, `dep_type` (fs/ss/ff/sf), `lag_days` |
-| `remove_wbs_dependency` | Delete one dependency | `dependency_id` |
-| `set_wbs_dictionary` | Field-level dictionary update | `node_id`<br>`fields` (definition, deliverables, acceptance_criteria, assumptions, constraints, effort_estimate_hours, cost_estimate_amount, cost_currency, references)<br>`expected_etag` (optional) |
+| Tool | Display name (title) | Description | Key parameters |
+|---|---|---|---|
+| `import_wbs_project` | Import Project from WBS Document | Create a new project + WBS from one document | `document` (→ [input spec](../examples/wbs-input.schema.json)) |
+| `create_wbs_node` | Add WBS Node | Create one child node under an existing node | `parent_id`, `name`, `is_milestone`, `duration_days` (leaf-only — never set it on nodes that will have children) |
+| `update_wbs_node` | Update WBS Node | Field-level node update | `node_id`<br>`fields` (name, weight, progress, is_milestone, duration_days — leaf-only, start_planned, schedule_mode)<br>`expected_etag` (optional) |
+| `move_wbs_node` | Move WBS Node | Move a node (with its subtree) to another parent/position | `node_id`, `new_parent_id`<br>`before_id`/`after_id` (optional)<br>`expected_etag` (optional) |
+| `delete_wbs_node` | Delete WBS Node | Delete a node + its subtree (soft delete) | `node_id`, `expected_etag` (optional) |
+| `add_wbs_dependency` | Add Dependency | Create a predecessor link between two nodes | `predecessor_id`, `successor_id`, `dep_type` (fs/ss/ff/sf), `lag_days` |
+| `remove_wbs_dependency` | Remove Dependency | Delete one dependency | `dependency_id` |
+| `set_wbs_dictionary` | Update WBS Dictionary | Field-level dictionary update | `node_id`<br>`fields` (definition, deliverables, acceptance_criteria, assumptions, constraints, effort_estimate_hours, cost_estimate_amount, cost_currency, references)<br>`expected_etag` (optional) |
 
 ## Domain rules (enforced server-side)
 

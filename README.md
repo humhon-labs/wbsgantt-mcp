@@ -12,7 +12,7 @@ Talk to [wbsgantt](https://wbsgantt.com) from **LLM clients like Claude and Chat
 - "Show me the WBS for project ○○" — read the tree
 - "Add a 'Design' phase under ○○ with three sub-tasks" — add / edit / move / delete nodes
 - "Make API design start only after screen design finishes" — predecessors (FS/SS/FF/SF, Lead/Lag)
-- "Fill in the definition, deliverables, and acceptance criteria for this task" — work dictionary
+- "Fill in the definition, deliverables, and acceptance criteria for this task" — WBS dictionary
 - "Is this project's schedule healthy?" — schedule quality check (FS ratio, lags, fixed dates)
 
 ## 🚀 Connect in 3 steps (no install)
