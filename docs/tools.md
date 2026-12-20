@@ -42,6 +42,7 @@ Calls that violate these rules are rejected with an error code; the LLM reads th
 | No self-dependency | `DEPENDENCY_SELF_LOOP` |
 | No duplicate dependency | `DEPENDENCY_DUPLICATE` |
 | A node cannot be moved under itself or its descendants | `WBS_CYCLE_DETECTED` |
+| `import_wbs_project` accepts only `mode: "project"` documents | `WBS_IMPORT_MODE_UNSUPPORTED` |
 | Root node cannot be deleted | `WBS_ROOT_NOT_DELETABLE` |
 | No access to non-member projects | `PROJECT_FORBIDDEN` |
 | Insufficient token scope (write tool with a read token) | `PAT_SCOPE_INSUFFICIENT` |

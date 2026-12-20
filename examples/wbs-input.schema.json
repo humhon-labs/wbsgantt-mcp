@@ -9,8 +9,8 @@
   "properties": {
     "schema_version": { "const": 1 },
     "mode": {
-      "description": "Use 'project' to create a project.",
-      "enum": ["project", "template"]
+      "description": "Must be 'project'. import_wbs_project rejects any other mode with WBS_IMPORT_MODE_UNSUPPORTED.",
+      "const": "project"
     },
     "meta": { "$ref": "#/$defs/meta" },
     "root": { "$ref": "#/$defs/node" }

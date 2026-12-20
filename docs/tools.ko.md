@@ -42,6 +42,7 @@ LLM은 연결 시 서버에서 이 도구 목록과 각 도구의 설명·입력
 | 자기 자신 종속성 금지 | `DEPENDENCY_SELF_LOOP` |
 | 동일 종속성 중복 금지 | `DEPENDENCY_DUPLICATE` |
 | 노드를 자기 자신이나 자손 아래로 이동 금지 | `WBS_CYCLE_DETECTED` |
+| `import_wbs_project`는 `mode: "project"` 문서만 받음 | `WBS_IMPORT_MODE_UNSUPPORTED` |
 | 루트 노드 삭제 금지 | `WBS_ROOT_NOT_DELETABLE` |
 | 비멤버 프로젝트 접근 금지 | `PROJECT_FORBIDDEN` |
 | 토큰 권한 부족(쓰기 도구에 read 토큰) | `PAT_SCOPE_INSUFFICIENT` |
