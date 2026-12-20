@@ -28,7 +28,7 @@ Talk to [wbsgantt](https://wbsgantt.com) from **LLM clients like Claude and Chat
    | Where you use it | Guide |
    |---|---|
    | Claude app (web, desktop, mobile), Free · Pro · Max | [Option A: Custom connector](docs/connect.md#option-a-custom-connector-recommended) |
-   | Claude app, Team · Enterprise members, or when Option A fails | [Option B: Desktop config file](docs/connect.md#option-b-desktop-config-file-macos) |
+   | Claude app, Team · Enterprise members, or when Option A fails | [Option B: Desktop config file](docs/connect.md#option-b-desktop-config-file-macos) (script or manual edit) |
    | Claude Code | [Claude Code](docs/connect.md#claude-code) |
    | ChatGPT | [ChatGPT](docs/connect.md#chatgpt-custom-connector) |
 

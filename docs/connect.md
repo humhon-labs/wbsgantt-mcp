@@ -70,6 +70,39 @@ Use this when Option A is not available. A small relay program, `mcp-remote`, ru
 
 You need: your token and [Node.js](https://nodejs.org) (`npx`).
 
+There are two ways to set it up. Both produce the same config.
+
+- [Set up with the script](#set-up-with-the-script): two commands. Recommended if this is your first time.
+- [Edit the config file yourself](#edit-the-config-file-yourself): edit the JSON by hand when you want to see exactly what changes.
+
+Either way, continue with [Restart the app and check](#restart-the-app-and-check) afterwards.
+
+#### Set up with the script
+
+In a terminal, download the script and run it with your token in place of `bwic_pat_...`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/humhon-labs/wbsgantt-mcp/main/scripts/setup-claude-desktop.sh -o setup-claude-desktop.sh
+bash setup-claude-desktop.sh bwic_pat_...
+```
+
+What the script does (you can read it first at [scripts/setup-claude-desktop.sh](../scripts/setup-claude-desktop.sh)):
+
+- Finds `npx` and `node` and puts their paths into `command` and `env.PATH`.
+- Backs up the config file as `claude_desktop_config.json.bak-<date>-<time>`.
+- Adds only the `mcpServers.wbsgantt` entry, or replaces it with the new token if it already exists. Other servers and settings are kept as they are.
+- Stops without changing the file if the config is not valid JSON or the token does not start with `bwic_pat_`.
+
+**Things to know**
+
+- Run it in a terminal where `which npx` prints a path. With nvm, make sure the Node version you normally use is active.
+- A token typed into the command stays in your shell history (`~/.zsh_history`). To avoid that, run `bash setup-claude-desktop.sh` without the token; the script then asks for it without showing it on screen.
+- When your token expires and you issue a new one, run the same command again with the new token.
+
+When it finishes, go to [Restart the app and check](#restart-the-app-and-check).
+
+#### Edit the config file yourself
+
 **1) Find `npx`**
 
 In a terminal:
@@ -136,11 +169,13 @@ What each value does:
 - `Authorization:${WBS_AUTH}`: no spaces around the colon. A space can split the argument in two and break authentication. Keep the space between `Bearer` and the token inside `env.WBS_AUTH`.
 - `--no-oauth`: wbsgantt does not use OAuth. Without this flag, a wrong token opens a browser sign-in window; with it, `mcp-remote` stops with an error message.
 
-**4) Restart the app**
+#### Restart the app and check
+
+**1) Restart the app**
 
 Quit completely with **Cmd+Q** and reopen. Closing the window does not reload the config.
 
-**5) Check**
+**2) Check**
 
 In the desktop app, open **Settings → Plugins** and search for `wbsgantt`. If it appears under **Active** as a local MCP server, the app has read your config.
 

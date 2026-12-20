@@ -28,7 +28,7 @@
    | 쓰는 곳 | 따라 할 안내 |
    |---|---|
    | Claude 앱 (웹·데스크톱·모바일), Free·Pro·Max | [방법 A: 사용자 지정 커넥터](docs/connect.ko.md#방법-a-사용자-지정-커넥터-권장) |
-   | Claude 앱, Team·Enterprise 멤버 또는 방법 A가 안 될 때 | [방법 B: 데스크톱 설정 파일](docs/connect.ko.md#방법-b-데스크톱-설정-파일-macos) |
+   | Claude 앱, Team·Enterprise 멤버 또는 방법 A가 안 될 때 | [방법 B: 데스크톱 설정 파일](docs/connect.ko.md#방법-b-데스크톱-설정-파일-macos) (스크립트 또는 직접 편집) |
    | Claude Code | [Claude Code](docs/connect.ko.md#claude-code) |
    | ChatGPT | [ChatGPT](docs/connect.ko.md#chatgpt-커스텀-커넥터) |
 
