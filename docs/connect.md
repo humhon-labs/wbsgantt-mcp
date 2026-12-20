@@ -8,17 +8,139 @@ The MCP server URL is the same everywhere (**trailing `/` required**):
 https://api.wbsgantt.com/mcp/
 ```
 
-Authenticate by passing your API token (`bwic_pat_...`) as a **Bearer token**. See the [README](../README.md#-connect-in-3-steps-no-install) for how to issue one.
+You authenticate with an API token (`bwic_pat_...`) issued by wbsgantt. See the [README](../README.md#-connect-in-3-steps-no-install) for how to issue one.
+
+> The wbsgantt MCP server does not support OAuth yet. Instead of connecting from a connector directory, you register your token directly as shown below.
 
 ---
 
-## claude.ai / Claude Desktop
+## Which method should I use?
 
-1. Settings → **Connectors** → **Add custom connector**.
-2. Enter:
-   - **URL**: `https://api.wbsgantt.com/mcp/`
-   - **Authorization** header: `Bearer <your-token>` (or paste the token into the token field)
-3. Save. The tools appear in a new conversation.
+| Where you use it | Method |
+|---|---|
+| Claude app (web, desktop, mobile) on an individual plan (Free, Pro, Max) | [Option A: Custom connector](#option-a-custom-connector-recommended) |
+| Claude app as a member of an organization plan (Team, Enterprise) | [Option B: Desktop config file](#option-b-desktop-config-file-macos) |
+| Option A is blocked or fails | [Option B: Desktop config file](#option-b-desktop-config-file-macos) |
+| Claude Code (terminal) | [Claude Code](#claude-code) |
+| ChatGPT | [ChatGPT](#chatgpt-custom-connector) |
+
+Issue a separate token for each use. If the Claude app and Claude Code each have their own token, you can revoke one without breaking the other.
+
+---
+
+## Claude app (web, desktop, mobile)
+
+### Option A: Custom connector (recommended)
+
+The connector is saved to your Claude account. Add it once on the web and it is also available in the desktop and mobile apps.
+
+1. On the web, open [claude.ai/customize/connectors](https://claude.ai/customize/connectors). In the apps, go to the same **Connectors** screen.
+2. Click **+ Add** → **Add custom connector**.
+3. Enter `https://api.wbsgantt.com/mcp/` as the server URL and click **Continue**.
+4. Change the name Claude fills in to `wbsgantt`. This is the name shown in your connectors list.
+5. Set up authentication:
+
+   | Field | Value |
+   |---|---|
+   | **Sign-in method** | **API key** |
+   | Key field | Paste **only** your token, `bwic_pat_...` |
+   | **Send as** | **Authorization: Bearer** |
+
+   With **Send as** set to **Authorization: Bearer**, Claude adds the `Bearer ` prefix for you. If you type `Bearer bwic_pat_...` into the key field, the prefix is sent twice and authentication fails.
+
+6. Click **Add**.
+7. Open a new chat. In the chat input, click **+** (lower left) → **Connectors** and check that the wbsgantt toggle is on.
+
+**Things to watch**
+
+- Include the trailing `/`. `https://api.wbsgantt.com/mcp` may fail because of a redirect.
+- The Free plan allows one custom connector.
+- Anthropic stores the token encrypted and uses it when Claude calls wbsgantt. Do not put a personal token into a Claude account that several people share.
+- When the token expires (90 days) or is revoked, remove the connector and add it again with a new token.
+
+**On a Team or Enterprise plan**
+
+On organization plans, only Owners (and, on Enterprise, admins with the right role) can add custom connectors, and the API key they enter is **shared by every member of the organization**. wbsgantt acts with the permissions of whoever issued the token, so an admin's token would let every member read and edit wbsgantt as that admin.
+
+Members of an organization plan should therefore register their own token with [Option B](#option-b-desktop-config-file-macos) or [Claude Code](#claude-code). Do not put a personal token into an organization connector.
+
+### Option B: Desktop config file (macOS)
+
+Use this when Option A is not available. A small relay program, `mcp-remote`, runs on your Mac and connects to the wbsgantt server with your token attached. It works only in the Claude desktop app on the Mac where you set it up.
+
+You need: your token and [Node.js](https://nodejs.org) (`npx`).
+
+**1) Find `npx`**
+
+In a terminal:
+
+```bash
+which npx
+```
+
+With Homebrew you get `/opt/homebrew/bin/npx`; with nvm, something like `/Users/<you>/.nvm/versions/node/v22.3.0/bin/npx`. If nothing is printed, install Node.js first.
+
+**2) Back up and open the config file**
+
+The config file is at:
+
+```
+~/Library/Application Support/Claude/claude_desktop_config.json
+```
+
+Back it up before editing:
+
+```bash
+cp ~/Library/Application\ Support/Claude/claude_desktop_config.json \
+   ~/Library/Application\ Support/Claude/claude_desktop_config.json.bak
+```
+
+Open it in a code editor. TextEdit may turn quotes into `“ ”` and break the JSON. You can also open it from the Claude desktop app under **Settings → Developer → Edit Config**, though the menu location may differ between app versions.
+
+**3) Add wbsgantt to `mcpServers`**
+
+If other servers are already listed, add only the `wbsgantt` entry next to them. If the file is empty, use the content below as is. Replace the two paths containing `<you>` with what you found in step 1, and `bwic_pat_...` with your token.
+
+```json
+{
+  "mcpServers": {
+    "wbsgantt": {
+      "command": "/Users/<you>/.nvm/versions/node/v22.3.0/bin/npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.wbsgantt.com/mcp/",
+        "--header",
+        "Authorization:${WBS_AUTH}",
+        "--no-oauth"
+      ],
+      "env": {
+        "WBS_AUTH": "Bearer bwic_pat_...",
+        "PATH": "/Users/<you>/.nvm/versions/node/v22.3.0/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}
+```
+
+What each value does:
+
+- `command`: the full path to `npx`. The desktop app does not read your terminal's `PATH`, so a bare `npx` is not found.
+- `env.PATH`: put the folder containing `npx` first. `npx` needs it to find `node`.
+- `Authorization:${WBS_AUTH}`: no spaces around the colon. A space can split the argument in two and break authentication. Keep the space between `Bearer` and the token inside `env.WBS_AUTH`.
+- `--no-oauth`: wbsgantt does not use OAuth. Without this flag, a wrong token opens a browser sign-in window; with it, `mcp-remote` stops with an error message.
+
+**4) Restart the app**
+
+Quit completely with **Cmd+Q** and reopen. Closing the window does not reload the config.
+
+**5) Check**
+
+In a new chat, click **+** (lower left of the input) → **Connectors**. If wbsgantt is listed, you are connected.
+
+> The config file stores your token in plain text. Be careful when sharing the file or syncing it to a cloud backup folder.
+
+---
 
 ## Claude Code
 
@@ -47,9 +169,16 @@ claude mcp list
 
 In a new conversation, ask:
 
-> "What wbsgantt tools can I use right now?"
+> "What wbsgantt tools can I use right now? Then show me my projects."
 
-If you see `list_projects`, `get_wbs_tree`, `add_wbs_dependency`, `set_wbs_dictionary`, etc., you are connected.
-If the list is stale or tools are missing, reconnect the connector — see [troubleshooting](troubleshooting.md).
+If you see tools such as `list_projects`, `get_wbs_tree`, `add_wbs_dependency`, and `set_wbs_dictionary`, and your project list comes back, you are connected. With a read-only token, write tools return a scope error; that is expected.
 
-> Note: you only need to re-register when the token expires (90 days) or is revoked. No routine reconfiguration is required.
+If tools are missing or you get errors, see [troubleshooting](troubleshooting.md).
+
+> You only need to re-register when the token expires (90 days) or is revoked. No routine reconfiguration is required.
+
+## Security
+
+- Treat the token like a password. Do not paste it into chat apps, issues, or commits.
+- If you only need to read, issue a **read-only** token.
+- Revoke tokens you no longer use under wbsgantt **Account settings → API tokens**. Clients using a revoked token lose access immediately.

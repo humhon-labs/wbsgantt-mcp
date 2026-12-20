@@ -18,24 +18,29 @@
 ## 🚀 3단계 연결 (설치 불필요)
 
 1. **토큰 발급** — wbsgantt 로그인 → 우상단 프로필 메뉴 → **계정 설정 → API 토큰** 에서 발급 (권한: *읽기 전용* 또는 *읽기+쓰기*). 토큰은 **발급 직후 1회만** 표시되니 복사해 두세요.
-2. **커넥터 등록** — 아래 MCP 서버 주소를 LLM 클라이언트에 등록하고, 토큰은 **Bearer 토큰**으로 전달합니다(`Authorization: Bearer <토큰>` 헤더 또는 클라이언트의 토큰 입력란).
+2. **커넥터 등록** — 아래 MCP 서버 주소와 토큰을 LLM 클라이언트에 등록합니다. 쓰는 클라이언트에 맞는 안내를 따라 하세요.
 
    ```
    https://api.wbsgantt.com/mcp/
    ```
    > ⚠️ 주소 **끝의 `/` 를 반드시 포함**하세요.
 
-3. **대화 시작** — "내 wbsgantt 프로젝트 보여줘" 처럼 자연어로 요청하면 됩니다.
+   | 쓰는 곳 | 따라 할 안내 |
+   |---|---|
+   | Claude 앱 (웹·데스크톱·모바일), Free·Pro·Max | [방법 A: 사용자 지정 커넥터](docs/connect.ko.md#방법-a-사용자-지정-커넥터-권장) |
+   | Claude 앱, Team·Enterprise 멤버 또는 방법 A가 안 될 때 | [방법 B: 데스크톱 설정 파일](docs/connect.ko.md#방법-b-데스크톱-설정-파일-macos) |
+   | Claude Code | [Claude Code](docs/connect.ko.md#claude-code) |
+   | ChatGPT | [ChatGPT](docs/connect.ko.md#chatgpt-커스텀-커넥터) |
 
-클라이언트별 상세 등록법은 [docs/connect.ko.md](docs/connect.ko.md) 를 보세요.
+3. **대화 시작** — "내 wbsgantt 프로젝트 보여줘" 처럼 자연어로 요청하면 됩니다. 연결이 안 되면 [문제 해결](docs/troubleshooting.ko.md)을 보세요.
 
 ## 📚 문서
 
 | 문서 | 내용 |
 |---|---|
-| [docs/connect.ko.md](docs/connect.ko.md) | claude.ai · Claude Desktop · Claude Code · ChatGPT 연결법 |
+| [docs/connect.ko.md](docs/connect.ko.md) | Claude 앱(사용자 지정 커넥터·데스크톱 설정 파일) · Claude Code · ChatGPT 연결법 |
 | [docs/tools.ko.md](docs/tools.ko.md) | 사용 가능한 도구 카탈로그(권한·파라미터) |
-| [docs/troubleshooting.ko.md](docs/troubleshooting.ko.md) | 인증 오류·도구가 안 보일 때·토큰 만료 |
+| [docs/troubleshooting.ko.md](docs/troubleshooting.ko.md) | 인증 오류·Claude 앱 연결 문제·도구가 안 보일 때·토큰 만료 |
 | [examples/prompts.ko.md](examples/prompts.ko.md) | 실전 프롬프트 모음 |
 | [examples/sample-project.json](examples/sample-project.json) | 프로젝트 생성용 예시 문서 |
 | [examples/wbs-input.schema.json](examples/wbs-input.schema.json) | 프로젝트 입력 JSON 규격(JSON Schema) |
