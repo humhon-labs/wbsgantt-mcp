@@ -26,7 +26,7 @@ Common symptoms for each option in [Connecting](connect.md#claude-app-web-deskto
 
 | Symptom | Cause and fix |
 |---|---|
-| wbsgantt missing from **+** → **Connectors** | JSON syntax error or wrong `npx` path. Also make sure you quit the app with **Cmd+Q** and reopened it. |
+| wbsgantt missing from **Settings → Plugins** | JSON syntax error or wrong `npx` path. Also make sure you quit the app with **Cmd+Q** and reopened it. |
 | `spawn npx ENOENT` in the log | `command` is not the full path to `npx` (the output of `which npx`). |
 | `node: No such file or directory` in the log | `env.PATH` is missing the folder that contains `node`. Add the folder that contains `npx`. |
 | A browser sign-in window opens | `--no-oauth` is missing from `args` and the token was rejected. Add `--no-oauth` and check the token. |

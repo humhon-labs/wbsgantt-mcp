@@ -26,7 +26,7 @@
 
 | 증상 | 원인과 조치 |
 |---|---|
-| **+** → **Connectors**에 wbsgantt가 없어요 | JSON 문법 오류이거나 `npx` 경로가 틀렸습니다. 앱을 **Cmd+Q**로 완전히 종료하고 다시 열었는지도 확인하세요. |
+| **설정 → 플러그인**에 wbsgantt가 없어요 | JSON 문법 오류이거나 `npx` 경로가 틀렸습니다. 앱을 **Cmd+Q**로 완전히 종료하고 다시 열었는지도 확인하세요. |
 | 로그에 `spawn npx ENOENT` | `command`에 `npx`의 전체 경로(`which npx` 결과)를 넣지 않았습니다. |
 | 로그에 `node: No such file or directory` | `env.PATH`에 `node`가 있는 폴더가 빠졌습니다. `npx`가 있는 폴더를 넣으세요. |
 | 브라우저 로그인 창이 떠요 | `args`에 `--no-oauth`가 빠졌고 토큰이 거부된 상태입니다. `--no-oauth`를 넣고 토큰을 확인하세요. |

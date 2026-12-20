@@ -10,7 +10,8 @@ On connect, the LLM automatically receives this tool list along with each tool's
 
 | Tool | Description | Key parameters |
 |---|---|---|
-| `list_projects` | Projects you can access | — |
+| `ping` | Connection check. Returns `pong` | — |
+| `list_projects` | Projects you are a member of, newest first. Each entry has id, code, name, status, and your role (owner/pm/member/viewer). Projects where you are a viewer are read-only | — |
 | `get_wbs_tree` | Full WBS tree (per node: id, code, name, type, schedule, progress, etag). Parent duration comes from the derived `rollup_duration_days` (working days, `null` on leaves) — `duration_days` is a leaf input and stays 0 on parents | `project_id`, `max_depth` (optional) |
 | `list_wbs_dependencies` | All predecessors (dependencies) in a project | `project_id` |
 | `get_wbs_dictionary` | A node's work dictionary (returns an empty one if none) | `node_id` |
@@ -40,11 +41,23 @@ Calls that violate these rules are rejected with an error code; the LLM reads th
 | No ancestor↔descendant dependency | `DEPENDENCY_ANCESTOR_DESCENDANT` |
 | No self-dependency | `DEPENDENCY_SELF_LOOP` |
 | No duplicate dependency | `DEPENDENCY_DUPLICATE` |
+| A node cannot be moved under itself or its descendants | `WBS_CYCLE_DETECTED` |
 | Root node cannot be deleted | `WBS_ROOT_NOT_DELETABLE` |
 | No access to non-member projects | `PROJECT_FORBIDDEN` |
 | Insufficient token scope (write tool with a read token) | `PAT_SCOPE_INSUFFICIENT` |
 
 > Adding or removing a dependency triggers an automatic schedule (CPM critical path) recompute server-side (reflected within seconds).
+
+## What the tools cannot do
+
+The tools work on WBS nodes, dependencies, and work dictionaries only. Project-level settings like these must be changed in the wbsgantt web app:
+
+- Project start date
+- Project name
+- Archiving or deleting a project
+- Holiday calendar
+
+For a new project, you can set the start date with `meta.start_date` when creating it with `import_wbs_project`.
 
 ## ETag (optional conflict guard)
 

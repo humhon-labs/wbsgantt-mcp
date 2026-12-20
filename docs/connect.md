@@ -95,7 +95,13 @@ cp ~/Library/Application\ Support/Claude/claude_desktop_config.json \
    ~/Library/Application\ Support/Claude/claude_desktop_config.json.bak
 ```
 
-Open it in a code editor. TextEdit may turn quotes into `“ ”` and break the JSON. You can also open it from the Claude desktop app under **Settings → Developer → Edit Config**, though the menu location may differ between app versions.
+Recent versions of the desktop app have no menu that opens this file, so open it directly. With VS Code:
+
+```bash
+code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+```
+
+Use a code editor. TextEdit may turn quotes into `“ ”` and break the JSON.
 
 **3) Add wbsgantt to `mcpServers`**
 
@@ -136,7 +142,9 @@ Quit completely with **Cmd+Q** and reopen. Closing the window does not reload th
 
 **5) Check**
 
-In a new chat, click **+** (lower left of the input) → **Connectors**. If wbsgantt is listed, you are connected.
+In the desktop app, open **Settings → Plugins** and search for `wbsgantt`. If it appears under **Active** as a local MCP server, the app has read your config.
+
+Being listed does not mean the token was accepted. Ask the [verification](#verify-the-connection) question in a new chat and check that your projects come back. If you get an error, check `~/Library/Logs/Claude/mcp-server-wbsgantt.log`.
 
 > The config file stores your token in plain text. Be careful when sharing the file or syncing it to a cloud backup folder.
 
